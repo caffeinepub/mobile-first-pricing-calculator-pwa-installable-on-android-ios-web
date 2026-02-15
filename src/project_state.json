@@ -1,0 +1,314 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 13,
+  "summary": "Cross-platform (Android, iOS, Web) mobile-first pricing calculator (PWA) with Cost and Sale Price inputs and instant calculations; clean minimal UI with one-page layout; add usability/features including currency selection, configurable VAT/Tax (per country/rate), negative/profit color indicators, plus existing planned additions (clear/reset + currency label, profit margin %, history, presets, comparison mode, share/export); still no login/backend/database (client-side with local storage where needed).",
+  "architectural_notes": [
+    "No login, database, or backend required; calculations run client-side with real-time updates on input change.",
+    "Cross-platform delivery required: Android, iOS, and web-compatible layout (mobile-first).",
+    "If adding history/presets, persist locally (e.g., device storage) with no backend/login.",
+    "UI should remain a single-page experience; avoid multi-page navigation for added features.",
+    "Support user-configurable tax/VAT rate (optionally via country preset) while keeping all calculations client-side.",
+    "Support currency selection and currency-aware formatting (symbols/labels) consistently across inputs/outputs; no backend.",
+    "User requested UI be adjusted so everything fits/works on one screen (single-page, minimize scrolling; use compact sections/collapsible panels as needed)."
+  ],
+  "known_issues": [
+    "Currency and Tax tab/section is not scrolling (scroll behavior broken in that area)."
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-pricing-calculator-ui-with-two-numeric-inputs-cost-and-sale-price-inputs-must-accept-decimals-support-mobile-numeric-keyboards-and-default-to-empty-0-in-a-way-that-does-not-produce-nan-in-results",
+      "title": "Create a single-page pricing calculator UI with two numeric inputs: Cost and Sale Price. Inputs must accept decimals, support mobile numeric keyboards, and default to empty/0 in a way that does not produce NaN in results.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-real-time-calculations-that-update-instantly-whenever-cost-or-sale-price-changes-using-exactly-these-formulas-tax-sale-price-0-05-margin-sale-price-1-05-cost-cash-margin-margin-card-margin-margin-sale-price-0-025-tabby-tamara-sale-price-sale-price-1-08-tabby-tamara-margin-tabby-tamara-sale-price-1-05-cost",
+      "title": "Implement real-time calculations that update instantly whenever Cost or Sale Price changes, using exactly these formulas: Tax = Sale Price × 0.05; Margin = (Sale Price ÷ 1.05) − Cost; Cash Margin = Margin; Card Margin = Margin − (Sale Price × 0.025); Tabby/Tamara Sale Price = Sale Price × 1.08; Tabby/Tamara Margin = (Tabby/Tamara Sale Price ÷ 1.05) − Cost.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-present-the-ui-in-clear-minimal-sections-titled-inputs-tax-margins-tabby-tamara-each-section-must-display-its-relevant-values-with-readable-labels-and-consistent-formatting-e-g-2-decimal-places",
+      "title": "Present the UI in clear, minimal sections titled: Inputs, Tax, Margins, Tabby/Tamara. Each section must display its relevant values with readable labels and consistent formatting (e.g., 2 decimal places).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-use-a-mobile-first-responsive-layout-that-remains-web-compatible-single-column-layout-on-small-screens-uses-spacing-and-typography-appropriate-for-quick-entry-and-scanning-avoids-clutter",
+      "title": "Use a mobile-first responsive layout that remains web-compatible: single-column layout on small screens; uses spacing and typography appropriate for quick entry and scanning; avoids clutter.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-coherent-clean-visual-theme-not-blue-purple-and-apply-it-consistently-across-the-app-typography-spacing-borders-background-focus-states-keep-the-design-very-minimal",
+      "title": "Add a coherent, clean visual theme (not blue/purple) and apply it consistently across the app (typography, spacing, borders, background, focus states). Keep the design very minimal.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-there-is-no-login-flow-no-database-usage-and-no-backend-dependencies-for-calculations-all-calculations-happen-client-side",
+      "title": "Ensure there is no login flow, no database usage, and no backend dependencies for calculations (all calculations happen client-side).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-the-web-app-installable-on-android-and-ios-as-a-pwa-include-a-web-app-manifest-app-name-icons-and-configuration-so-add-to-home-screen-works-and-the-app-opens-standalone-when-installed",
+      "title": "Make the web app installable on Android and iOS as a PWA: include a web app manifest, app name, icons, and configuration so “Add to Home Screen” works and the app opens standalone when installed.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-resolve-the-prior-app-creation-build-failure-by-producing-a-successful-end-to-end-build-of-the-pricing-calculator-app-ensuring-the-project-compiles-and-runs-locally-with-no-runtime-errors-on-initial-load",
+      "title": "Resolve the prior app creation/build failure by producing a successful end-to-end build of the pricing calculator app, ensuring the project compiles and runs locally with no runtime errors on initial load.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-and-configure-pwa-icon-assets-and-wire-them-into-the-web-app-manifest-so-the-app-can-be-installed-on-android-and-ios-and-launches-in-standalone-mode-when-installed",
+      "title": "Add and configure PWA icon assets and wire them into the web app manifest so the app can be installed on Android and iOS and launches in standalone mode when installed.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-place-all-newly-generated-image-assets-in-frontend-public-assets-generated-and-reference-them-directly-from-the-frontend-do-not-proxy-images-through-the-backend",
+      "title": "Place all newly generated image assets in frontend/public/assets/generated and reference them directly from the frontend (do not proxy images through the backend).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-readjust-the-ui-so-all-functionality-inputs-results-presets-comparison-history-share-export-remains-on-a-single-page-with-no-multi-page-navigation-while-staying-mobile-first-and-avoiding-excessive-vertical-scrolling-where-possible-use-compact-sections-and-or-collapsible-panels-if-needed",
+      "title": "Readjust the UI so all functionality (inputs, results, presets, comparison, history, share/export) remains on a single page with no multi-page navigation, while staying mobile-first and avoiding excessive vertical scrolling where possible (use compact sections and/or collapsible panels if needed).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-clear-reset-control-that-resets-cost-and-sale-price-back-to-empty-strings-and-resets-any-comparison-mode-inputs-back-to-empty-without-producing-nan-in-any-displayed-results",
+      "title": "Add a clear/reset control that resets Cost and Sale Price back to empty strings and resets any comparison-mode inputs back to empty, without producing NaN in any displayed results.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-currency-label-to-the-cost-and-sale-price-inputs-and-any-comparison-sale-price-input-so-users-can-clearly-see-which-currency-is-being-used-use-english-user-facing-text-for-labels",
+      "title": "Add a currency label to the Cost and Sale Price inputs (and any comparison sale price input) so users can clearly see which currency is being used. Use English user-facing text for labels.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-profit-margin-metric-to-the-results-displayed-alongside-existing-margin-outputs-for-at-a-glance-insight-define-it-as-profit-margin-margin-sale-price-1-05-100-when-sale-price-0-otherwise-display-0-00",
+      "title": "Add a Profit Margin % metric to the results, displayed alongside existing margin outputs for at-a-glance insight. Define it as: Profit Margin % = (Margin ÷ (Sale Price ÷ 1.05)) × 100 when Sale Price > 0; otherwise display 0.00%.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-calculation-history-save-past-calculations-client-side-with-timestamps-so-users-can-reference-them-later-each-history-item-must-capture-at-minimum-timestamp-cost-sale-price-and-the-computed-outputs-currently-shown-in-the-app-tax-margin-cash-margin-card-margin-tabby-tamara-sale-price-tabby-tamara-margin-and-profit-margin",
+      "title": "Implement Calculation History: save past calculations client-side with timestamps so users can reference them later. Each history item must capture at minimum: timestamp, cost, sale price, and the computed outputs currently shown in the app (tax, margin, cash margin, card margin, tabby/tamara sale price, tabby/tamara margin, and profit margin %).",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-quick-presets-for-cost-allow-the-user-to-save-commonly-used-cost-values-and-then-tap-a-preset-to-fill-the-cost-input-presets-must-persist-client-side-across-reloads",
+      "title": "Implement Quick Presets for Cost: allow the user to save commonly used cost values and then tap a preset to fill the Cost input. Presets must persist client-side across reloads.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-comparison-mode-to-compare-two-different-sale-prices-side-by-side-using-the-same-cost-in-comparison-mode-provide-inputs-for-sale-price-a-and-sale-price-b-and-show-the-computed-outputs-for-each-column-using-the-existing-formulas-and-profit-margin",
+      "title": "Add Comparison Mode to compare two different sale prices side-by-side using the same cost. In comparison mode, provide inputs for Sale Price A and Sale Price B and show the computed outputs for each column using the existing formulas (and Profit Margin %).",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-share-export-to-share-a-formatted-summary-of-the-current-calculation-and-if-in-comparison-mode-include-both-a-and-b-use-the-web-share-api-when-available-and-provide-a-fallback-that-lets-the-user-copy-the-formatted-summary-text-to-clipboard",
+      "title": "Add Share/Export to share a formatted summary of the current calculation (and, if in comparison mode, include both A and B). Use the Web Share API when available and provide a fallback that lets the user copy the formatted summary text to clipboard.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-global-currency-selection-control-that-supports-a-broad-list-of-iso-4217-currencies-e-g-usd-eur-gbp-sar-aed-inr-pkr-bdt-egp-kwd-qar-omr-jod-try-cad-aud-sgd-myr-idr-php-thb-vnd-jpy-cny-hkd-krw-zar-and-apply-the-selected-currency-consistently-across-the-app-input-prefix-and-output-formatting-including-comparison-mode-history-display-and-share-export-text",
+      "title": "Add a global currency selection control that supports a broad list of ISO 4217 currencies (e.g., USD, EUR, GBP, SAR, AED, INR, PKR, BDT, EGP, KWD, QAR, OMR, JOD, TRY, CAD, AUD, SGD, MYR, IDR, PHP, THB, VND, JPY, CNY, HKD, KRW, ZAR) and apply the selected currency consistently across the app (input prefix and output formatting, including comparison mode, history display, and share/export text).",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-configurable-vat-tax-settings-with-both-1-a-country-preset-selector-popular-countries-that-auto-fills-a-vat-rate-and-2-a-manual-vat-input-override-update-all-calculation-formulas-to-use-the-configured-vat-rate-instead-of-the-fixed-5",
+      "title": "Add configurable VAT/Tax settings with both (1) a country preset selector (popular countries) that auto-fills a VAT % rate and (2) a manual VAT % input override; update all calculation formulas to use the configured VAT rate instead of the fixed 5%.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-clear-visual-indicators-for-results-display-negative-values-in-red-and-positive-profit-margin-values-in-green-including-comparison-mode-while-keeping-neutral-values-readable-and-consistent-with-the-current-minimal-theme",
+      "title": "Add clear visual indicators for results: display negative values in red and positive profit/margin values in green (including comparison mode), while keeping neutral values readable and consistent with the current minimal theme.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-polish-the-interface-to-be-a-good-interface-while-remaining-mobile-first-minimal-and-single-page-improve-layout-hierarchy-for-inputs-cost-sale-price-currency-and-vat-tax-controls-ensure-controls-are-compact-scannable-and-avoid-excessive-vertical-scrolling",
+      "title": "Polish the interface to be a \"good interface\" while remaining mobile-first, minimal, and single-page: improve layout hierarchy for Inputs (Cost/Sale Price), Currency, and VAT/Tax controls; ensure controls are compact, scannable, and avoid excessive vertical scrolling.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-scroll-behavior-for-the-currency-selector-and-vat-tax-country-selector-so-their-dropdown-option-lists-can-be-scrolled-on-mobile-and-desktop-when-the-list-exceeds-the-viewport-height",
+      "title": "Fix the scroll behavior for the Currency selector and VAT / Tax Country selector so their dropdown option lists can be scrolled on mobile and desktop when the list exceeds the viewport height.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-dropdown-scroll-fix-is-applied-without-modifying-any-files-under-frontend-src-components-ui-compose-via-props-classname-from-app-tsx-or-other-non-immutable-components",
+      "title": "Ensure the dropdown scroll fix is applied without modifying any files under frontend/src/components/ui (compose via props/className from App.tsx or other non-immutable components).",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-adjust-the-single-page-layout-so-the-primary-workflow-fits-on-one-screen-as-much-as-practical-on-mobile-show-inputs-and-a-compact-results-summary-without-requiring-the-user-to-scroll-past-multiple-full-size-cards",
+      "title": "Adjust the single-page layout so the primary workflow fits on one screen as much as practical on mobile: show Inputs and a compact results summary without requiring the user to scroll past multiple full-size cards.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-reduce-vertical-space-usage-across-the-main-screen-by-compacting-spacing-card-padding-and-section-headers-and-by-collapsing-secondary-sections-by-default-quick-presets-calculation-history-share-export",
+      "title": "Reduce vertical space usage across the main screen by compacting spacing, card padding, and section headers, and by collapsing secondary sections by default (Quick Presets, Calculation History, Share / Export).",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-comparison-mode-present-results-in-a-similarly-compact-single-screen-friendly-format-show-key-metrics-for-options-a-and-b-at-a-glance-with-access-to-the-full-metric-list-without-leaving-the-page",
+      "title": "In Comparison Mode, present results in a similarly compact, single-screen-friendly format: show key metrics for options A and B at a glance, with access to the full metric list without leaving the page.",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build cross-platform pricing calculator (Android/iOS/Web) with Cost & Sale Price inputs and instant tax/margin calculations per specified formulas; clean mobile-first UI with sections; no login/backend/database",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add calculation history: save past calculations with timestamps for later reference (client-side, no backend).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add quick presets: allow saving common cost values and tap-to-fill them.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add comparison mode: compare two different sale prices side-by-side to decide which is better.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add share/export: share a formatted calculation summary via WhatsApp/other apps.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add clear/reset button and currency label on inputs (small usability improvement).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add profit margin percentage display for at-a-glance insight.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Readjust UI to keep everything within a maximum one-page layout (no multi-page navigation).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Add a currency selection option (support many/all currencies) and apply it to input/output formatting across the app.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Add VAT/Tax configuration option (e.g., select country or set tax rate) to drive calculations instead of a fixed tax rate.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Add visual indicators: show negative values in red and profit/positive values in green in results for quick scanning.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Improve overall interface (UI polish) to be a 'good interface' while staying clean/mobile-first and single-page.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Mobile-first pricing calculator (PWA installable on Android/iOS + Web)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

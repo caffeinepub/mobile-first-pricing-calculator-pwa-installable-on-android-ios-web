@@ -1,0 +1,64 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-adjust-the-single-page-layout-so-the-primary-workflow-fits-on-one-screen-as-much-as-practical-on-mobile-show-inputs-and-a-compact-results-summary-without-requiring-the-user-to-scroll-past-multiple-full-size-cards",
+      "featureTitle": "Adjust the single-page layout so the primary workflow fits on one screen as much as practical on mobile: show Inputs and a compact results summary without requiring the user to scroll past multiple full-size cards.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CompactSection.tsx",
+        "frontend/src/components/KeyResultsSummary.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-25"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-reduce-vertical-space-usage-across-the-main-screen-by-compacting-spacing-card-padding-and-section-headers-and-by-collapsing-secondary-sections-by-default-quick-presets-calculation-history-share-export",
+      "featureTitle": "Reduce vertical space usage across the main screen by compacting spacing, card padding, and section headers, and by collapsing secondary sections by default (Quick Presets, Calculation History, Share / Export).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CurrencyInput.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-26"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-in-comparison-mode-present-results-in-a-similarly-compact-single-screen-friendly-format-show-key-metrics-for-options-a-and-b-at-a-glance-with-access-to-the-full-metric-list-without-leaving-the-page",
+      "featureTitle": "In Comparison Mode, present results in a similarly compact, single-screen-friendly format: show key metrics for options A and B at a glance, with access to the full metric list without leaving the page.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ComparisonPanel.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-27"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

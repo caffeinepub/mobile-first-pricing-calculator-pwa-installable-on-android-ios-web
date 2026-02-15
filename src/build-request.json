@@ -1,0 +1,87 @@
+{
+  "kind": "build_request",
+  "title": "Make the calculator usable on a single screen (compact above-the-fold layout)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-25",
+      "text": "Adjust the single-page layout so the primary workflow fits on one screen as much as practical on mobile: show Inputs and a compact results summary without requiring the user to scroll past multiple full-size cards.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Please adjust all in one screen"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On a typical mobile viewport (~390×844), the initial view shows the Inputs area and a compact 'Key Results' summary (at minimum: Tax, Margin, Profit Margin %) with no more than minimal scrolling.",
+        "Tax/Margins/Tabby-Tamara detailed results remain accessible on the same page via expandable/collapsible UI (no navigation to other pages).",
+        "All user-facing text remains in English."
+      ]
+    },
+    {
+      "id": "REQ-26",
+      "text": "Reduce vertical space usage across the main screen by compacting spacing, card padding, and section headers, and by collapsing secondary sections by default (Quick Presets, Calculation History, Share / Export).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Please adjust all in one screen"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Quick Presets, Calculation History, and Share / Export render collapsed by default and can still be expanded by the user.",
+        "Inputs and results areas use visibly tighter spacing than before while maintaining readability and tap targets.",
+        "No functionality is removed (history, presets, comparison mode, share/export all still work)."
+      ]
+    },
+    {
+      "id": "REQ-27",
+      "text": "In Comparison Mode, present results in a similarly compact, single-screen-friendly format: show key metrics for options A and B at a glance, with access to the full metric list without leaving the page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Please adjust all in one screen"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When Comparison Mode is enabled, the initial comparison view shows inputs for Sale Price A and Sale Price B and a compact side-by-side summary of key metrics (at minimum: Margin and Profit Margin %) for both A and B.",
+        "The full list of comparison results remains accessible via an expand/collapse interaction on the same screen.",
+        "No NaN values appear when fields are empty; existing safe parsing behavior is preserved."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not introduce multi-page navigation; all functionality must remain on a single page.",
+    "Do not modify any files under frontend/src/components/ui; compose via props/className from non-immutable components.",
+    "Keep all calculations client-side; do not add backend dependencies.",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "Adding new calculation formulas or changing existing formulas.",
+    "Adding authentication/login flows.",
+    "Adding backend storage or external databases.",
+    "Adding new third-party integrations (beyond existing Web Share / clipboard behavior)."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

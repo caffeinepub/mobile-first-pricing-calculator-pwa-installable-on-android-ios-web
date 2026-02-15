@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.5rem;
+        --background: 0.98 0 0;
+        --foreground: 0.2 0 0;
+        --card: 1 0 0;
+        --card-foreground: 0.2 0 0;
+        --popover: 1 0 0;
+        --popover-foreground: 0.2 0 0;
+        --primary: 0.45 0.15 35;
+        --primary-foreground: 0.98 0 0;
+        --secondary: 0.92 0.02 60;
+        --secondary-foreground: 0.25 0 0;
+        --muted: 0.94 0 0;
+        --muted-foreground: 0.5 0 0;
+        --accent: 0.92 0.02 60;
+        --accent-foreground: 0.25 0 0;
+        --destructive: 0.55 0.22 25;
+        --destructive-foreground: 0.98 0 0;
+        --border: 0.88 0 0;
+        --input: 0.88 0 0;
+        --ring: 0.45 0.15 35;
+        --chart-1: 0.65 0.18 35;
+        --chart-2: 0.55 0.12 180;
+        --chart-3: 0.45 0.08 220;
+        --chart-4: 0.75 0.16 80;
+        --chart-5: 0.70 0.14 60;
+    }
+
+    .dark {
+        --background: 0.15 0 0;
+        --foreground: 0.95 0 0;
+        --card: 0.18 0 0;
+        --card-foreground: 0.95 0 0;
+        --popover: 0.18 0 0;
+        --popover-foreground: 0.95 0 0;
+        --primary: 0.65 0.18 35;
+        --primary-foreground: 0.15 0 0;
+        --secondary: 0.25 0.02 60;
+        --secondary-foreground: 0.95 0 0;
+        --muted: 0.25 0 0;
+        --muted-foreground: 0.65 0 0;
+        --accent: 0.30 0.02 60;
+        --accent-foreground: 0.95 0 0;
+        --destructive: 0.60 0.20 25;
+        --destructive-foreground: 0.15 0 0;
+        --border: 0.30 0 0;
+        --input: 0.30 0 0;
+        --ring: 0.65 0.18 35;
+        --chart-1: 0.55 0.20 260;
+        --chart-2: 0.65 0.15 160;
+        --chart-3: 0.75 0.16 70;
+        --chart-4: 0.60 0.22 300;
+        --chart-5: 0.62 0.20 20;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+/* Radix Select scrolling fixes for mobile and desktop */
+@layer base {
+    /* Ensure Select viewport is scrollable with proper touch behavior */
+    [data-radix-select-viewport] {
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Ensure Select content respects max-height and allows scrolling */
+    [data-radix-select-content] {
+        overflow: hidden;
+        overscroll-behavior: contain;
+    }
+}
+
+/* Compact layout utilities */
+@layer components {
+    .compact-card {
+        @apply shadow-sm;
+    }
+    
+    .compact-card-header {
+        @apply pb-2 pt-3 px-3;
+    }
+    
+    .compact-card-content {
+        @apply pt-0 pb-3 px-3;
+    }
+}

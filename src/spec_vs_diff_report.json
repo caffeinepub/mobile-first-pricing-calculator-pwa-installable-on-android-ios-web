@@ -1,0 +1,64 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T20:15:42.093Z",
+  "summary": "Diff largely implements the requested compact, above-the-fold layout changes: adds a compact “Key Results” summary card, introduces a reusable collapsible CompactSection (default collapsed), and refactors Comparison Mode to show a compact side-by-side summary with an expand/collapse for full metrics. However, some acceptance criteria rely on truncated App.tsx content, so verification is partially limited.",
+  "missing_requirements": [
+    {
+      "id": "REQ-25",
+      "requirement": "Tax/Margins/Tabby-Tamara detailed results remain accessible on the same page via expandable/collapsible UI (no navigation to other pages).",
+      "reason": "The diff shows the new KeyResultsSummary and a generic CompactSection component, but the provided (truncated) App.tsx snippet does not explicitly show Tax/Margins/Tabby-Tamara sections being wrapped in collapsible UI, so this cannot be confirmed from the visible code.",
+      "evidence": [
+        "frontend/src/App.tsx (truncated)",
+        "frontend/src/components/CompactSection.tsx"
+      ]
+    },
+    {
+      "id": "REQ-26",
+      "requirement": "Quick Presets, Calculation History, and Share / Export render collapsed by default and can still be expanded by the user.",
+      "reason": "CompactSection defaults to closed (defaultOpen = false), but the truncated App.tsx does not explicitly show these three panels being composed with CompactSection and defaultOpen left false; the behavior is asserted in the high-level file summary, not directly evidenced in the shown code excerpt.",
+      "evidence": [
+        "frontend/src/components/CompactSection.tsx",
+        "frontend/src/App.tsx (truncated)",
+        "frontend-file-summaries.txt"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added/changed PWA installability assets (manifest, icons/meta) beyond the requested compact layout changes.",
+      "reason": "BuildRequest is focused on single-screen compact layout and collapsible sections; it explicitly lists new third-party integrations as non-goals and does not request PWA/manifest work in this change.",
+      "evidence": [
+        "frontend/index.html (mentioned in frontend-file-summaries.txt)",
+        "frontend/public/manifest.webmanifest (mentioned in frontend-file-summaries.txt)"
+      ]
+    },
+    {
+      "description": "Introduced VAT country presets and configurable VAT rate selection/persistence changes, plus modified calculation logic to accept a VAT rate parameter.",
+      "reason": "BuildRequest did not request adding VAT country/rate configurability; it also states non-goals include changing existing formulas. The diff summary indicates calculation logic was changed to take a configurable VAT rate (replacing hardcoded 1.05) and new VAT presets were added.",
+      "evidence": [
+        "frontend/src/lib/calculations.ts (mentioned in frontend-file-summaries.txt)",
+        "frontend/src/lib/vatPresets.ts (mentioned in frontend-file-summaries.txt)",
+        "frontend/src/App.tsx (truncated shows VAT state and presets imports)"
+      ]
+    },
+    {
+      "description": "Added a placeholder React Query hooks file.",
+      "reason": "BuildRequest does not mention React Query or adding query infrastructure; it emphasizes client-side calculations with no backend dependencies.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts (mentioned in frontend-file-summaries.txt)"
+      ]
+    }
+  ],
+  "confidence": 0.63,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/CompactSection.tsx",
+    "frontend/src/components/ComparisonPanel.tsx",
+    "frontend/src/components/CurrencyInput.tsx",
+    "frontend/src/components/KeyResultsSummary.tsx",
+    "frontend/src/index.css",
+    "project_state.json"
+  ]
+}

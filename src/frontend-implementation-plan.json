@@ -1,0 +1,80 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Compact single-screen calculator layout with collapsible detailed results",
+  "requirements": [
+    {
+      "id": "REQ-25",
+      "summary": "Rework the main single-page layout so Inputs and a compact Key Results summary are visible above the fold on mobile, with detailed results accessible via expand/collapse on the same page.",
+      "acceptanceCriteria": [
+        "On a typical mobile viewport (~390×844), the initial view shows the Inputs area and a compact 'Key Results' summary (at minimum: Tax, Margin, Profit Margin %) with no more than minimal scrolling.",
+        "Tax/Margins/Tabby-Tamara detailed results remain accessible on the same page via expandable/collapsible UI (no navigation to other pages).",
+        "All user-facing text remains in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/KeyResultsSummary.tsx",
+          "operation": "create",
+          "description": "Create a compact 'Key Results' summary component (Tax, Margin, Profit Margin %) designed for above-the-fold display; use shadcn-ui Card primitives for consistent styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Recompose the single-page layout to place Inputs alongside/near a compact 'Key Results' summary on mobile; move existing Tax/Margins/Tabby-Tamara full cards into expandable/collapsible sections (no new routes) so details remain accessible without leaving the page. Use shadcn-ui components (Card/Button/etc.) and the existing CompactSection for collapsible UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/CompactSection.tsx",
+          "operation": "modify",
+          "description": "Enhance CompactSection to better support compact above-the-fold layouts (e.g., denser header/content spacing via optional props/className passthrough) while keeping the same expand/collapse interaction. Use shadcn-ui Card/Button components. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-26",
+      "summary": "Reduce vertical space across the main screen with tighter spacing/padding and collapse secondary sections (Quick Presets, Calculation History, Share / Export) by default while preserving all functionality.",
+      "acceptanceCriteria": [
+        "Quick Presets, Calculation History, and Share / Export render collapsed by default and can still be expanded by the user.",
+        "Inputs and results areas use visibly tighter spacing than before while maintaining readability and tap targets.",
+        "No functionality is removed (history, presets, comparison mode, share/export all still work)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Tighten vertical spacing across the main screen (container padding, section gaps, card header/content padding, settings block spacing) and ensure Quick Presets, Calculation History, and Share / Export are collapsed by default (explicit defaultOpen=false where appropriate) while keeping all existing actions working. Use shadcn-ui components and compose via className/props (do not edit frontend/src/components/ui). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/CurrencyInput.tsx",
+          "operation": "modify",
+          "description": "Reduce vertical footprint of currency input fields (label/input spacing and input sizing) while maintaining readable text and usable tap targets; keep all user-facing text in English. Uses shadcn-ui Input/Label components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add small, app-scoped utility classes to support a compact layout (e.g., reusable compact card spacing helpers) without changing shadcn-ui base components; keep styling consistent with existing theme variables. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-27",
+      "summary": "Make Comparison Mode compact and single-screen-friendly by showing key metrics for A/B at a glance with an expandable full metric list on the same page and preserving safe parsing (no NaN).",
+      "acceptanceCriteria": [
+        "When Comparison Mode is enabled, the initial comparison view shows inputs for Sale Price A and Sale Price B and a compact side-by-side summary of key metrics (at minimum: Margin and Profit Margin %) for both A and B.",
+        "The full list of comparison results remains accessible via an expand/collapse interaction on the same screen.",
+        "No NaN values appear when fields are empty; existing safe parsing behavior is preserved."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ComparisonPanel.tsx",
+          "operation": "modify",
+          "description": "Refactor ComparisonPanel to render a compact side-by-side 'key metrics' summary for options A and B (at minimum Margin and Profit Margin %) in the initial view, and move the full metric list (including Tax, Cash/Card margins, Tabby/Tamara values) behind an expand/collapse interaction on the same screen; ensure displayed values remain stable when inputs are empty (no NaN). Use the existing CompactSection and shadcn-ui primitives where appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Adjust Comparison Mode layout/spacing so the comparison inputs and compact A/B summary remain as above-the-fold as practical on mobile, and ensure the expanded full comparison metrics remain on the same page (no navigation). Use shadcn-ui components and existing client-side calculation flow. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

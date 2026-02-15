@@ -1,2 +1,3 @@
-# mobile-first-pricing-calculator-pwa-installable-on-android-ios-web
-Exported from Caffeine project: Mobile-first pricing calculator (PWA installable on Android/iOS + Web)
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

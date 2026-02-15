@@ -1,0 +1,74 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T20:15:42.097Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-25",
+        "summary": "Adjust the single-page layout so the primary workflow fits on one screen as much as practical on mobile: show Inputs and a compact results summary without requiring the user to scroll past multiple full-size cards.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/KeyResultsSummary.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/CompactSection.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/KeyResultsSummary.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/CompactSection.tsx"
+        ]
+      },
+      {
+        "id": "REQ-26",
+        "summary": "Reduce vertical space usage across the main screen by compacting spacing, card padding, and section headers, and by collapsing secondary sections by default (Quick Presets, Calculation History, Share / Export).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/CurrencyInput.tsx",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/CurrencyInput.tsx",
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-27",
+        "summary": "In Comparison Mode, present results in a similarly compact, single-screen-friendly format: show key metrics for options A and B at a glance, with access to the full metric list without leaving the page.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ComparisonPanel.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ComparisonPanel.tsx",
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/components/CompactSection.tsx",
+    "frontend/src/components/ComparisonPanel.tsx",
+    "frontend/src/components/CurrencyInput.tsx",
+    "frontend/src/components/KeyResultsSummary.tsx",
+    "frontend/src/index.css",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
